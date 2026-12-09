@@ -1,0 +1,25 @@
+{
+  "recorded_responses": 297,
+  "eligible_endpoints": 117,
+  "source_endpoints": 19,
+  "target_endpoints": 98,
+  "target_prediction_rows": 35280,
+  "target_fit_metric_rows": 7200,
+  "pooled_seed_metric_rows": 1800,
+  "per_fit_metric_values_verified": 21600,
+  "pooled_metric_values_verified": 5400,
+  "max_absolute_difference_per_fit": {
+    "r2": 7.105427357601002e-15,
+    "rmse": 5.329070518200751e-15,
+    "mae": 7.105427357601002e-15
+  },
+  "max_absolute_difference_pooled": {
+    "r2": 8.881784197001252e-16,
+    "rmse": 1.7763568394002505e-15,
+    "mae": 2.6645352591003757e-15
+  },
+  "new_model_fits": 0,
+  "new_experimental_values": 0,
+  "original_prediction_git_blob_sha": "8a326a9f2598f9e8099ee12ab6c2fcbc2c6d6dd0",
+  "original_metrics_git_blob_sha": "bf4d61a14142f2347aa4d58b666075424d5f380d"
+}

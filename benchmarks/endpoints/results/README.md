@@ -1,3 +1,3 @@
-# Result files
+# Archived results
 
-Only author-approved final aggregate results belong here. Do not add smoke outputs, partial runs, individual predictions, row-level residuals, or model checkpoints by default. The `.gitignore` excludes this directory unless a file is deliberately force-added after review.
+Published target/source predictions, metric rows, temperature summaries and learning curves are in ../../../results/. They contain measured-endpoint evaluation only. Simulated grids are not observations and do not enter scoring. Fitted weights and full histories are not distributed.

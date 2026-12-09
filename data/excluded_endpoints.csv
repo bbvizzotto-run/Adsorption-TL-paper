@@ -1,0 +1,4 @@
+﻿record_id,metal,adsorbent,series,source_sheet,source_row,response_cell,volume_mL,mass_g,dosage_g_L,temperature_C,time_recorded,time_unit_header,pH,C0_mg_L,q_recorded,q_unit_header,removal_percent_recorded,nominal_endpoint_time_min,endpoint_selected,record_flags
+Al_Si_I52,Al,Si,endpoint,Dados Alumínio,52,I52,20,,,60,1440,Tempo (min),5.5,200,22.15065789473683,qe (mg/g),15.336157420060118,1440,0,missing_adsorbent_mass
+Al_Si-APTS_T52,Al,Si-APTS,endpoint,Dados Alumínio,52,T52,20,,,60,1440,Tempo (h),5.5,200,32.41948051948051,qe (mg/g),22.74118611642525,1440,0,missing_adsorbent_mass;time_header_h_retained_without_unit_reinterpretation
+Al_Si-APTS-CO_AE52,Al,Si-APTS-CO,endpoint,Dados Alumínio,52,AE52,20,,,60,1440,Tempo (h),5.5,200,14.339273927392734,qe (mg/L),9.895235492393182,1440,0,missing_adsorbent_mass;time_header_h_retained_without_unit_reinterpretation;q_header_mg_L_unresolved

@@ -1,56 +1,45 @@
-# Adsorption TL endpoint benchmark — code release
+# Adsorption TL endpoint benchmark — code, data and results
 
-This repository contains a data-free code snapshot and documentation for the endpoint benchmark associated with the manuscript *Transfer Learning-Based Recurrent Neural Networks for Predicting Al(III) and Fe(III) Removal by Raw and Functionalized Silicas*.
+This repository supports the manuscript **Transfer Learning-Based Recurrent Neural Networks for Predicting Al(III) and Fe(III) Removal by Raw and Functionalized Silicas**.
 
-## Release status
+## Data availability update — 9 December 2026
 
-Published software snapshot: version `0.1.0`, tag `v0.1.0`, archived in Zenodo on `2026-11-08`. This is a preliminary code snapshot, not a full reproducibility package. The version-specific DOI is [10.5281/zenodo.24059033](https://doi.org/10.5281/zenodo.24059033); the concept DOI, which resolves to the latest version, is [10.5281/zenodo.24059032](https://doi.org/10.5281/zenodo.24059032). The archive details and guidance for later versions are in [`docs/ZENODO_RELEASE_STEPS.md`](docs/ZENODO_RELEASE_STEPS.md).
+The experimental records, curated endpoint dataset, original measured-condition predictions and archived result tables are now distributed here, following the manuscript author's instruction to make the data public. The earlier **v0.1.0** release was code-only; its scope has not been changed retroactively.
 
-## Scope and reproducibility status
+- [data/](data/): original experimental workbook, 297 cell-referenced recorded responses, 117 eligible endpoints, exclusions and source response headers.
+- [results/](results/): 35,280 target prediction rows, 7,200 target fit-metric rows, 1,800 seed-level pooled scores, temperature-specific summaries, learning curves, and separate source-model predictions/results.
+- [reproducibility/](reproducibility/): the exact executed code and frozen protocol, original condition partitions and seed-specific nested training subsets, environment record, and metric checks.
+- [figures/](figures/): additional R² and MAE learning curves for second-round review.
 
-The benchmark evaluates prediction of recorded endpoint responses under temperature-held-out partitions. It does not validate unmeasured kinetic trajectories, identify kinetic rate laws, establish adsorption-exclusive removal, or by itself prove laboratory savings.
+Compressed CSV files use standard gzip; they retain the original CSV bytes and can be opened with `pandas.read_csv(path)` or decompressed with `gzip -dk file.csv.gz`. File hashes are listed in [data/SHA256SUMS.csv](data/SHA256SUMS.csv).
 
-**No experimental workbook, record-level observations, condition manifests, held-out predictions, trained weights, or reviewer correspondence are included.** Consequently, this code-only repository cannot independently reproduce or recalculate article metrics without a separately authorized dataset. The code requires an explicit workbook path and never defaults to a developer-local file. Do not commit the workbook or generated plans/results unless data owners and all relevant authors approve their redistribution.
+## Cite the software and the data revision distinctly
 
-The runner is based on the analysis code used for the endpoint benchmark, with local paths and a workbook-specific hash restriction removed. Because of this sanitization, this repository version is not byte-identical to the exact source snapshot used in the archived benchmark. It should not be cited as a bit-for-bit reproduction of that run.
+The publicly archived software snapshot is **v0.1.0**, DOI [10.5281/zenodo.24059033](https://doi.org/10.5281/zenodo.24059033), archived on 8 November 2026. The concept DOI is [10.5281/zenodo.24059032](https://doi.org/10.5281/zenodo.24059032). These identifiers refer to that software release; they must not be described as already archiving the December data addition.
 
-## Repository layout
+For the data supplied with the second-round revision, cite this repository at the exact Git commit used, with the file paths and checksums. [docs/DATA_RELEASE_2026-12-09.md](docs/DATA_RELEASE_2026-12-09.md) records the scope of the data addition. No new Zenodo data DOI is asserted here.
 
-- `benchmarks/endpoints/endpoint_tl_benchmark.py`: endpoint benchmark CLI.
-- `benchmarks/endpoints/historical_architecture.py`: architecture constructor only; historical ingestion/training code and local paths are excluded.
-- `benchmarks/endpoints/plot_endpoint_metrics.py` and `diagnose_endpoint_metrics.py`: analysis utilities for approved result files.
-- `tests/`: quick data-free import and architecture checks.
-- `docs/`: scope, data-rights, release, and provenance notes.
-- `environment/`: location for an environment lockfile after validation.
+## Recalculate scores without training
 
-## Setup and quick checks
+`results/observed_predictions.csv.gz` contains only predictions for measured target endpoints, not simulation-grid outputs. The observed responses agree with the curated source records. All 7,200 per-fit metric rows and 1,800 pooled metric rows were checked against those predictions; see [metric checks](reproducibility/metric_recalculation_checks.json). No model was retrained during this data publication.
 
-Use a clean Python 3.12 environment, then install the pinned dependencies:
+## Code and exact execution snapshot
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+The active code under `benchmarks/endpoints/` remains the sanitized public implementation. It requires an explicit workbook path and does not default to a developer-local file. It is not byte-identical to the original executed source.
+
+The [executed snapshot ZIP](reproducibility/executed_endpoint_snapshot.zip) preserves the original implementation and frozen file hashes separately. Its `protocolo_completo/` folder includes the exact 23,520 record–seed–fold–fraction assignments, 117 observations and 468 condition–fold assignments. Extract the ZIP to a separate directory. From that directory, a full rerun uses:
+
+```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+python endpoint_tl_benchmark.py run --plan protocolo_completo --out NEW_full_results
 ```
 
-The full benchmark needs an authorized workbook matching the documented schema. No dataset is bundled. Once an authorized workbook is available, the command requires an explicit path:
+The full run is computationally expensive (4,800 target neural fits, 2,400 target baseline evaluations and 40 source fits). It was not repeated for this publication. Fitted neural weights and the complete training-history archive are not supplied. The retained architecture file is imported only for its model constructor; its historical `main()` is not the benchmark entry point.
 
-```bash
-python benchmarks/endpoints/endpoint_tl_benchmark.py plan \
-  --workbook /path/to/authorized_workbook.xlsx \
-  --out /path/outside/this/repository/endpoint_plan
-```
+## Scientific scope
 
-The generated plan contains observation-level data, row/cell provenance, exclusions, and partition manifests. Keep it outside a public repository unless redistribution is explicitly authorized. The `.gitignore` blocks common generated record-level files as a safety measure, but authors must still review `git status` before every commit.
+The task is retrospective prediction of recorded endpoints under globally temperature-held-out partitions. Endpoint scores do not validate unmeasured kinetic paths, establish equilibrium, identify an adsorption mechanism or prove laboratory-data savings. Original q values and unit headers are retained. The Al–Si-APTS-CO response unit remains unresolved; compare absolute errors only within each system. Computational seed SD is not measurement uncertainty or a confidence interval.
 
-## License and citation
+## License
 
-The software code is licensed under MIT; this does not license experimental data or authorize redistribution of workbook-derived records. The article title and author order in `CITATION.cff` were taken from the current manuscript. No article DOI, journal volume, or publication date were present in the manuscript; the Zenodo DOI above identifies the software archive, not the article.
-
-This code-only release is not a self-contained reproducibility archive. Review `docs/SCOPE_AND_LIMITATIONS.md`, `docs/DATA_AND_LICENSE_POLICY.md`, and `docs/SOURCE_PROVENANCE.md` before citing or reusing it.
-
-## Zenodo
-
-The `v0.1.0` GitHub release has been archived in Zenodo. Cite its version-specific DOI when referring to this exact code snapshot. Use the concept DOI only when referring to the software across versions.
+The MIT license applies to the software. The data addition does not retroactively assign an open-data license to experimental measurements. See [data and license notes](docs/DATA_AND_LICENSE_POLICY.md). Experimental-data attribution and any additional reuse conditions remain distinct from the software license.

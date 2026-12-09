@@ -1,3 +1,3 @@
 # Endpoint benchmark
 
-This folder is reserved for the reviewed endpoint-prediction protocol, code entry point, and approved aggregate outputs. It is empty by design until code provenance, the data-access route, and the manuscript-to-results mapping are confirmed.
+The Python entry points in this folder are the sanitized public code snapshot. Public data are in ../../data/ and archived result tables/predictions in ../../results/. The exact source and frozen plan used for the reported run are preserved separately in ../../reproducibility/executed_endpoint_snapshot.zip. See the root README for execution and scope.

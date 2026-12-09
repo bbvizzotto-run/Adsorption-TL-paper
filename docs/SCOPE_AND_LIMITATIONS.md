@@ -2,4 +2,4 @@
 
 The code targets prediction of recorded endpoint responses under temperature-held-out evaluation. Endpoint metrics do not validate intermediate kinetic trajectories, kinetic rate constants, transport mechanisms, or equilibrium criteria. Interpret dissolved-metal loss as apparent removal unless adsorption-exclusive attribution is supported by appropriate controls.
 
-No raw or derived experimental observations are distributed in this repository. It is therefore a code snapshot, not a self-contained reproducibility package. Any claims about results must refer to the corresponding approved dataset and frozen run, which are not included here.
+The current repository now distributes the experimental workbook, recorded responses, curated endpoints, archived measured-endpoint predictions, metrics and exact frozen plan. The new data/results addition is distinct from the software-only Zenodo v0.1.0 record. Fitted weights and the complete training-history archive remain outside this release.

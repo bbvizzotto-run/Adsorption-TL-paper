@@ -31,3 +31,10 @@ htmlcov/
 **/outputs/
 **/protocol.json
 **/protocol.sha256
+
+# Explicitly reviewed data published for the article; other local inputs remain ignored.
+!data/experimental_workbook.xlsx
+!data/endpoint_records.csv
+!data/all_recorded_observations.csv
+!data/excluded_endpoints.csv
+!results/source_observed_predictions.csv

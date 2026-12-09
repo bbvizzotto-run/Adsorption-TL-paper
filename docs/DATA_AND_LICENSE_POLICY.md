@@ -1,5 +1,7 @@
-# Data and licensing policy
+# Data and licensing status
 
-No experimental workbook or record-level data are included. Before adding the workbook, derived endpoint observations, row-level manifests, predictions, figures derived from private records, or model weights, obtain explicit permission from all relevant data owners and coauthors and document the applicable data license or access conditions.
+The recorded observations, curated endpoint selection, exact frozen assignments and archived results were added on 9 December 2026 following the manuscript author's explicit instruction to publish the data in this repository. This supersedes the repository's previous code-only availability description for the current branch. The immutable v0.1.0 software release remains code-only.
 
-The code license and data license are separate decisions. The absence of a data file does not imply that the data are open. If data cannot be redistributed, describe the restrictions and state plainly that independent reproduction of numeric metrics requires authorized access to the data.
+The MIT software license is separate from licensing of experimental measurements. No additional open-data license is assigned by this update. Keep the experimental authors' attribution and cite the exact data revision; obtain any additional reuse permissions needed from the data owners.
+
+The data release preserves original q values, original unit/time headers, source-cell identifiers and exclusion reasons. Quantitative blanks, missing replicate observations and fitted neural weights are not supplied or fabricated. Unreviewed local data and generated outputs remain ignored by default; the explicitly published files are deliberate additions.
